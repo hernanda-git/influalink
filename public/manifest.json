@@ -1,0 +1,36 @@
+{
+  "name": "Influalink.io - Connect with Top Influencers",
+  "short_name": "Influalink",
+  "description": "Discover and connect with verified influencers across TikTok, Instagram, YouTube, and more. Access exclusive collaborations and authentic content partnerships.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": ["business", "marketing", "social"],
+  "icons": [
+    {
+      "src": "/images/influalink.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/influalink.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Influencers",
+      "short_name": "Browse",
+      "description": "Discover top influencers",
+      "url": "/",
+      "icons": [{ "src": "/images/influalink.png", "sizes": "96x96" }]
+    }
+  ]
+}

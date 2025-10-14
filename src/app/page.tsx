@@ -56,8 +56,48 @@ export default function Home() {
     }
   };
 
+  // Structured data for SEO
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Jane Doe",
+      "description": "Fashion and lifestyle influencer sharing daily inspirations and tips.",
+      "image": "/images/dummy_profile_pic.jpg",
+      "sameAs": [
+        "https://tiktok.com/@janedoe",
+        "https://instagram.com/@janedoe",
+        "https://youtube.com/janedoe",
+        "https://threads.net/@janedoe",
+        "https://twitter.com/janedoe"
+      ],
+      "knowsAbout": ["Fashion", "Beauty", "Lifestyle", "Travel"],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Content Creator",
+        "occupationLocation": {
+          "@type": "Country",
+          "name": "Worldwide"
+        }
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Influalink.io",
+      "url": "https://influalink.io"
+    }
+  };
+
   return (
-    <main className="min-h-screen bg-gray-50 py-8 px-4">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData),
+        }}
+      />
+      <main className="min-h-screen bg-gray-50 py-8 px-4">
       {/* Profile Header */}
       <div className="max-w-md mx-auto bg-white rounded-lg shadow-md p-6 mb-6 relative">
         {/* Star Count */}
@@ -404,5 +444,6 @@ export default function Home() {
       {/* Toast Notifications */}
       <Toaster position="top-center" />
     </main>
+    </>
   );
 }

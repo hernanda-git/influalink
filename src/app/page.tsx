@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import InfluencerCard from '../presentation/components/ui/InfluencerCard';
+import InfluencerCardSkeleton from '../presentation/components/ui/InfluencerCardSkeleton';
 import { MockProfileRepository } from '../infrastructure/repositories/ProfileRepository';
 import { InfluencerStatus } from '../domain/entities/Profile';
 
@@ -43,14 +43,26 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-light text-slate-800 mb-4 tracking-tight">
-              Linked Influencers
+              Influencers Network
             </h1>
-            <p className="text-lg md:text-xl text-indigo-600/80 max-w-3xl mx-auto leading-relaxed font-light">
-              Be part of our influencer seeker and demand network with precise, location-based data for authentic connections
+            <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed font-light">
+              Part of our synchronized influencer seeker and demand network with precise, authentic connections
             </p>
           </div>
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+          {/* Skeleton Loading Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }, (_, i) => (
+              <div
+                key={i}
+                className={`animate-fade-in opacity-0`}
+                style={{
+                  animationDelay: `${i * 0.1}s`,
+                  animationFillMode: 'forwards'
+                }}
+              >
+                <InfluencerCardSkeleton />
+              </div>
+            ))}
           </div>
         </div>
       </main>
@@ -61,58 +73,23 @@ export default function Home() {
     setIsNavigating(true);
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4 }
-    }
-  };
-
   return (
-    <motion.main
-      className="min-h-screen bg-gray-50 py-8 px-4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <main className="min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-light text-slate-800 mb-4 tracking-tight">
-            Linked Influencers
+            Influencers Network
           </h1>
-          <p className="text-lg md:text-xl text-indigo-600/80 max-w-3xl mx-auto leading-relaxed font-light">
-            Be part of our influencer seeker and demand network with precise, location-based data for authentic connections
+          <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed font-light">
+            Part of our synchronized influencer seeker and demand network with precise, authentic connections
           </p>
-        </motion.div>
+        </div>
 
         {/* Influencers Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {influencers.map((influencer) => (
-            <motion.div key={influencer.id} variants={itemVariants}>
+            <div key={influencer.id}>
               <div onClick={handleNavigation}>
                 <InfluencerCard
                   id={influencer.id}
@@ -124,56 +101,32 @@ export default function Home() {
                   status={influencer.status}
                 />
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {influencers.length === 0 && (
-          <motion.div
-            className="text-center py-12"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-          >
+          <div className="text-center py-12">
             <p className="text-gray-500">No influencers found.</p>
-          </motion.div>
+          </div>
         )}
       </div>
 
       {/* Full Page Navigation Overlay */}
-      <AnimatePresence>
-        {isNavigating && (
-          <motion.div
-            className="fixed inset-0 bg-gradient-to-br from-gray-900/20 via-gray-800/30 to-gray-900/20 backdrop-blur-sm flex items-center justify-center z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <motion.div
-              className="bg-white/95 backdrop-blur-md rounded-2xl p-8 flex flex-col items-center space-y-6 shadow-2xl border border-white/20"
-              initial={{ scale: 0.8, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, delay: 0.1, type: "spring", stiffness: 300, damping: 25 }}
-            >
-              <motion.div
-                className="relative"
-                initial={{ rotate: 0 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              >
-                <div className="w-16 h-16 border-4 border-blue-500/20 border-t-blue-500 rounded-full"></div>
-                <div className="absolute inset-2 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full opacity-80"></div>
-              </motion.div>
-              <div className="text-center space-y-2">
-                <p className="text-xl font-semibold text-gray-800">Opening influencer profile...</p>
-                <p className="text-sm text-gray-600">Please wait while we load the content</p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.main>
+      {isNavigating && (
+        <div className="fixed inset-0 bg-gradient-to-br from-gray-900/20 via-gray-800/30 to-gray-900/20 backdrop-blur-sm flex items-center justify-center z-50">
+          <div className="bg-white/95 backdrop-blur-md rounded-2xl p-8 flex flex-col items-center space-y-6 shadow-2xl border border-white/20">
+            <div className="relative">
+              <div className="w-16 h-16 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+              <div className="absolute inset-2 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full opacity-80"></div>
+            </div>
+            <div className="text-center space-y-2">
+              <p className="text-xl font-semibold text-gray-800">Opening influencer profile...</p>
+              <p className="text-sm text-gray-600">Please wait while we load the content</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

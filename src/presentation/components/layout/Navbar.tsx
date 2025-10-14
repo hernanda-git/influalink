@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { UserIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftEndOnRectangleIcon } from "@heroicons/react/24/outline";
 import { Domine } from "next/font/google";
+import { usePathname } from "next/navigation";
 
 const domaine = Domine({
   subsets: ["latin"],
@@ -12,6 +13,13 @@ const domaine = Domine({
 });
 
 export default function Navbar() {
+  const pathname = usePathname();
+
+  // Don't render navbar on login page
+  if (pathname === '/login') {
+    return null;
+  }
+
   return (
     <nav className="bg-white border-b border-gray-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,12 +42,13 @@ export default function Navbar() {
 
           {/* Right side - Sign In */}
           <div className="flex items-center">
-            <button
+            <Link
+              href="/login"
               className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               aria-label="Sign In"
             >
-              <UserIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
+              <ArrowLeftEndOnRectangleIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+            </Link>
           </div>
         </div>
       </div>

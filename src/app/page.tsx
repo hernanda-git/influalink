@@ -19,6 +19,7 @@ import {
 import FloatingActionButton from '../presentation/components/ui/FloatingActionButton';
 import { OTHER_LINKS_DATA } from '../shared/constants/links';
 import { Link } from '../domain/entities/Link';
+import { openSocialMediaProfile } from '../shared/utils/deepLinkUtils';
 
 
 
@@ -142,7 +143,10 @@ export default function Home() {
           <h2 className="text-xl font-semibold text-gray-900">Social Media</h2>
         </div>
         <div className="space-y-3">
-          <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          <button
+            onClick={() => openSocialMediaProfile('tiktok', '@janedoe')}
+            className="w-full flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow text-left"
+          >
             <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
               <SiTiktok className="text-white text-lg" />
             </div>
@@ -151,8 +155,11 @@ export default function Home() {
               <p className="text-sm text-gray-500">@janedoe</p>
               <p className="text-xs text-gray-400">2.5M followers</p>
             </div>
-          </a>
-          <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          </button>
+          <button
+            onClick={() => openSocialMediaProfile('instagram', '@janedoe')}
+            className="w-full flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow text-left"
+          >
             <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
               <SiInstagram className="text-white text-lg" />
             </div>
@@ -161,8 +168,11 @@ export default function Home() {
               <p className="text-sm text-gray-500">@janedoe</p>
               <p className="text-xs text-gray-400">850K followers</p>
             </div>
-          </a>
-          <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          </button>
+          <button
+            onClick={() => openSocialMediaProfile('youtube', 'Jane Doe')}
+            className="w-full flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow text-left"
+          >
             <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
               <SiYoutube className="text-white text-lg" />
             </div>
@@ -171,8 +181,11 @@ export default function Home() {
               <p className="text-sm text-gray-500">Jane Doe</p>
               <p className="text-xs text-gray-400">1.2M subscribers</p>
             </div>
-          </a>
-          <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          </button>
+          <button
+            onClick={() => openSocialMediaProfile('threads', '@janedoe')}
+            className="w-full flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow text-left"
+          >
             <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
               <BsThreads className="text-white text-lg" />
             </div>
@@ -181,8 +194,11 @@ export default function Home() {
               <p className="text-sm text-gray-500">@janedoe</p>
               <p className="text-xs text-gray-400">95K followers</p>
             </div>
-          </a>
-          <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          </button>
+          <button
+            onClick={() => openSocialMediaProfile('x', '@janedoe')}
+            className="w-full flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow text-left"
+          >
             <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
               <SiX className="text-white text-lg" />
             </div>
@@ -191,7 +207,7 @@ export default function Home() {
               <p className="text-sm text-gray-500">@janedoe</p>
               <p className="text-xs text-gray-400">320K followers</p>
             </div>
-          </a>
+          </button>
         </div>
       </section>
 

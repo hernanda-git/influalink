@@ -23,7 +23,7 @@ export class ProfileDTO {
       profileData.profile.profileImageUrl,
       profileData.profile.tags,
       profileData.profile.bio,
-      profileData.profile.isAvailable,
+      profileData.profile.status === 'Available',
       profileData.profile.starCount,
       profileData.socialMedia.map(sm => SocialMediaAccountDTO.fromDomain(sm)),
       profileData.featuredPosts.map(fp => FeaturedPostDTO.fromDomain(fp)),

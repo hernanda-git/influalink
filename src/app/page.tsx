@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useState } from 'react';
+import { SiTiktok, SiInstagram, SiYoutube, SiX } from 'react-icons/si';
+import { BsThreads } from 'react-icons/bs';
 import {
   LinkIcon,
   PhotoIcon,
@@ -10,6 +12,9 @@ import {
   ChevronUpIcon,
   StarIcon,
 } from '@heroicons/react/24/outline';
+import FloatingActionButton from '../presentation/components/ui/FloatingActionButton';
+
+
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -65,8 +70,8 @@ export default function Home() {
         </div>
         <div className="space-y-3">
           <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-xs">T</span>
+            <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+              <SiTiktok className="text-white text-lg" />
             </div>
             <div>
               <p className="font-medium text-gray-900">TikTok</p>
@@ -76,7 +81,7 @@ export default function Home() {
           </a>
           <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-xs">I</span>
+              <SiInstagram className="text-white text-lg" />
             </div>
             <div>
               <p className="font-medium text-gray-900">Instagram</p>
@@ -86,7 +91,7 @@ export default function Home() {
           </a>
           <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
             <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-xs">Y</span>
+              <SiYoutube className="text-white text-lg" />
             </div>
             <div>
               <p className="font-medium text-gray-900">YouTube</p>
@@ -95,8 +100,8 @@ export default function Home() {
             </div>
           </a>
           <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-xs">Th</span>
+            <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+              <BsThreads className="text-white text-lg" />
             </div>
             <div>
               <p className="font-medium text-gray-900">Threads</p>
@@ -106,7 +111,7 @@ export default function Home() {
           </a>
           <a href="#" className="flex items-center space-x-3 p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
             <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-xs">X</span>
+              <SiX className="text-white text-lg" />
             </div>
             <div>
               <p className="font-medium text-gray-900">X (Twitter)</p>
@@ -182,51 +187,62 @@ export default function Home() {
         </div>
         <div className="overflow-x-auto scrollbar-hide">
           <div className="flex space-x-4 pb-4 snap-x snap-mandatory">
-            <div className="flex-shrink-0 snap-center">
-              <Image
-                src="https://picsum.photos/280/200?random=4"
-                alt="Collaboration 1"
-                width={280}
-                height={200}
-                className="rounded-lg object-cover"
-              />
-            </div>
-            <div className="flex-shrink-0 snap-center">
-              <Image
-                src="https://picsum.photos/280/200?random=5"
-                alt="Collaboration 2"
-                width={280}
-                height={200}
-                className="rounded-lg object-cover"
-              />
-            </div>
-            <div className="flex-shrink-0 snap-center">
-              <Image
-                src="https://picsum.photos/280/200?random=8"
-                alt="Collaboration 3"
-                width={280}
-                height={200}
-                className="rounded-lg object-cover"
-              />
-            </div>
-            <div className="flex-shrink-0 snap-center">
-              <Image
-                src="https://picsum.photos/280/200?random=9"
-                alt="Collaboration 4"
-                width={280}
-                height={200}
-                className="rounded-lg object-cover"
-              />
-            </div>
-            <div className="flex-shrink-0 snap-center">
-              <Image
-                src="https://picsum.photos/280/200?random=10"
-                alt="Collaboration 5"
-                width={280}
-                height={200}
-                className="rounded-lg object-cover"
-              />
-            </div>
+            {[
+              {
+                id: 1,
+                image: "https://picsum.photos/280/200?random=4",
+                title: "Nike Women's Collection Campaign",
+                description: "Featured in Nike's latest women's activewear launch, showcasing their sustainable Dri-FIT collection with 850K+ reach and 45K+ engagements across Instagram and TikTok",
+                timestamp: "15-10-2024"
+              },
+              {
+                id: 2,
+                image: "https://picsum.photos/280/200?random=5",
+                title: "Fenty Beauty x Jane Doe Collaboration",
+                description: "Exclusive partnership for Fenty Beauty's Pro Filt'r Soft Matte Longwear Foundation launch, including authentic reviews, tutorials, and a limited-time discount code for followers",
+                timestamp: "20-09-2024"
+              },
+              {
+                id: 3,
+                image: "https://picsum.photos/280/200?random=8",
+                title: "Airbnb Luxe Experiences",
+                description: "Curated luxury travel content featuring Airbnb's premium experiences in Europe, including private chef dinners and yacht charters with 2.1M total impressions",
+                timestamp: "25-08-2024"
+              },
+              {
+                id: 4,
+                image: "https://picsum.photos/280/200?random=9",
+                title: "Starbucks Red Cup Campaign",
+                description: "Holiday season partnership with Starbucks featuring their iconic red cup collection, custom holiday recipes, and behind-the-scenes content from their roasting facilities",
+                timestamp: "10-07-2024"
+              },
+              {
+                id: 5,
+                image: "https://picsum.photos/280/200?random=10",
+                title: "Lululemon Align Collection",
+                description: "Six-month ambassador program with Lululemon showcasing their Align leggings and sports bras, including workout tutorials, size inclusivity content, and community challenges",
+                timestamp: "05-06-2024"
+              }
+            ].map((collaboration) => (
+              <div key={collaboration.id} className="flex-shrink-0 snap-center w-72">
+                <div className="bg-white rounded-lg shadow-sm overflow-hidden h-80 flex flex-col">
+                  <Image
+                    src={collaboration.image}
+                    alt={collaboration.title}
+                    width={280}
+                    height={200}
+                    className="w-full h-48 object-cover flex-shrink-0"
+                  />
+                  <div className="p-4 flex-1 flex flex-col">
+                    <h3 className="font-semibold text-gray-900 text-sm mb-2 line-clamp-1">{collaboration.title}</h3>
+                    <p className="text-gray-600 text-xs mb-3 line-clamp-3 flex-1">{collaboration.description}</p>
+                    <div className="flex items-center justify-between mt-auto">
+                      <span className="text-gray-400 text-xs">{collaboration.timestamp}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -281,6 +297,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Floating Action Button */}
+      <FloatingActionButton
+        whatsappNumber="6281280031995"
+        shareUrl=""
+      />
     </main>
   );
 }

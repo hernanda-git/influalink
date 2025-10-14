@@ -8,6 +8,7 @@ import {
   QuestionMarkCircleIcon,
   ChevronDownIcon,
   ChevronUpIcon,
+  StarIcon,
 } from '@heroicons/react/24/outline';
 
 export default function Home() {
@@ -20,16 +21,31 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50 py-8 px-4">
       {/* Profile Header */}
-      <div className="max-w-md mx-auto bg-white rounded-lg shadow-md p-6 mb-6">
-        <div className="flex flex-col items-center">
-          <Image
-            src="/images/dummy_profile_pic.jpg"
-            alt="Jane Doe Profile"
-            width={200}
-            height={200}
-            className="rounded-full object-cover aspect-square overflow-hidden"
-            priority
-          />
+      <div className="max-w-md mx-auto bg-white rounded-lg shadow-md p-6 mb-6 relative">
+        {/* Star Count */}
+        <div className="absolute top-4 right-4 flex items-center -space-x-1 text-yellow-400" style={{ textShadow: '1px 1px 2px rgba(255,255,255,0.8), -1px -1px 2px rgba(0,0,0,0.3)' }}>
+          {Array.from({ length: 3 }, (_, i) => (
+            <StarIcon key={i} className="w-4 h-4 fill-current" />
+          ))}
+        </div>
+        <div className="flex flex-col items-center mt-8">
+          <div className="relative">
+            {/* Availability Status Ring */}
+            <div className="absolute inset-0 rounded-full border-4 border-green-400 animate-pulse"></div>
+            {/* Profile Picture */}
+            <Image
+              src="/images/dummy_profile_pic.jpg"
+              alt="Jane Doe Profile"
+              width={200}
+              height={200}
+              className="relative rounded-full object-cover aspect-square overflow-hidden z-10"
+              priority
+            />
+            {/* Availability Badge */}
+            <div className="absolute -bottom-2 -right-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full border-2 border-white z-20">
+              Available
+            </div>
+          </div>
           <h1 className="text-2xl font-bold text-gray-900 mt-4">Jane Doe</h1>
           <div className="flex flex-wrap justify-center gap-2 mt-3 mb-2">
             <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Fashion</span>
@@ -39,13 +55,6 @@ export default function Home() {
           </div>
           <p className="text-gray-600 mt-2 text-center max-w-xs">Fashion and lifestyle influencer sharing daily inspirations and tips.</p>
         </div>
-      </div>
-
-      {/* Availability Status */}
-      <div className="max-w-md mx-auto text-center mb-6">
-        <span className="inline-block bg-green-100 text-green-800 px-6 py-2 rounded-full font-medium text-sm">
-          Available for Collaborations
-        </span>
       </div>
 
       {/* Social Media */}

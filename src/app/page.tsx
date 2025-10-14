@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from 'react';
 import { SiTiktok, SiInstagram, SiYoutube, SiX } from 'react-icons/si';
 import { BsThreads } from 'react-icons/bs';
+import toast, { Toaster } from 'react-hot-toast';
 import {
   LinkIcon,
   PhotoIcon,
@@ -11,16 +12,48 @@ import {
   ChevronDownIcon,
   ChevronUpIcon,
   StarIcon,
+  GlobeAltIcon,
+  ClipboardDocumentIcon,
+  ArrowTopRightOnSquareIcon,
 } from '@heroicons/react/24/outline';
 import FloatingActionButton from '../presentation/components/ui/FloatingActionButton';
+import { OTHER_LINKS_DATA } from '../shared/constants/links';
+import { Link } from '../domain/entities/Link';
 
 
 
 export default function Home() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+  const [copiedLink, setCopiedLink] = useState<string | null>(null);
+  const [isStarred, setIsStarred] = useState<boolean>(false);
+
+  const copyToClipboard = async (link: string, identifier: string) => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopiedLink(identifier);
+      toast.success('Link copied to clipboard!');
+      setTimeout(() => setCopiedLink(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+      toast.error('Failed to copy link');
+    }
+  };
+
+  const redirectToLink = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
+  };
+
+  const toggleStar = () => {
+    setIsStarred(!isStarred);
+    if (isStarred) {
+      toast('Star removed.');
+    } else {
+      toast.success('You starred this influencer!');
+    }
   };
 
   return (
@@ -298,11 +331,78 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Other Links */}
+      <section className="max-w-md mx-auto mb-6">
+        <div className="flex items-center space-x-2 mb-4">
+          <GlobeAltIcon className="w-5 h-5 text-gray-500" />
+          <h2 className="text-xl font-semibold text-gray-900">Other Links</h2>
+        </div>
+        <div className="space-y-3">
+          {OTHER_LINKS_DATA.links.map((link: Link) => (
+            <div key={link.id} className="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div>
+                <p className="font-medium text-gray-900">{link.title}</p>
+                <p className="text-sm text-gray-500">{link.description || link.url}</p>
+              </div>
+              <div className="flex items-center space-x-1">
+                <button
+                  onClick={() => copyToClipboard(link.url, link.id)}
+                  className={`p-2 rounded-md transition-colors ${
+                    copiedLink === link.id
+                      ? 'text-green-600 bg-green-100'
+                      : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100'
+                  }`}
+                  title="Copy link"
+                >
+                  <ClipboardDocumentIcon className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={() => redirectToLink(link.url)}
+                  className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+                  title="Open link"
+                >
+                  <ArrowTopRightOnSquareIcon className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Star Toggle */}
+      <section className="max-w-md mx-auto mb-16">
+        <div className="flex items-center space-x-2 mb-4">
+          <StarIcon className="w-5 h-5 text-gray-500" />
+          <h2 className="text-xl font-semibold text-gray-900">Support & Star</h2>
+        </div>
+        <div className="bg-white rounded-lg shadow-sm p-4">
+          <p className="text-gray-600 text-center mb-4">
+            Do you find this influencer reliable and authentic? Show your support by giving them a star!
+          </p>
+          <div className="flex justify-center">
+            <button
+              onClick={toggleStar}
+              className={`flex items-center space-x-3 px-6 py-3 rounded-lg font-medium transition-all duration-200 ${
+                isStarred
+                  ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200 border-2 border-yellow-300'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-300'
+              }`}
+            >
+              <StarIcon className={`w-6 h-6 ${isStarred ? 'fill-current text-yellow-500' : 'text-gray-500'}`} />
+              <span className="text-lg">{isStarred ? 'Starred!' : 'Give a Star'}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Floating Action Button */}
       <FloatingActionButton
         whatsappNumber="6281280031995"
         shareUrl=""
       />
+
+      {/* Toast Notifications */}
+      <Toaster position="top-center" />
     </main>
   );
 }

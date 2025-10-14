@@ -6,7 +6,6 @@ import toast from 'react-hot-toast';
 import {
   Bars3Icon,
   XMarkIcon,
-  PhoneIcon,
   ShareIcon,
   ClipboardDocumentIcon
 } from '@heroicons/react/24/outline';
@@ -46,7 +45,7 @@ export default function FloatingActionButton({
           text: 'Check out this amazing influencer profile!',
           url: shareUrl,
         });
-      } catch (err) {
+      } catch {
         // Fallback to clipboard
         handleCopyLink();
       }

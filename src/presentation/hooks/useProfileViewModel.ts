@@ -6,7 +6,6 @@ import { ToggleStarUseCase } from '../../domain/use-cases/ToggleStarUseCase';
 import { LinkOperationsUseCase } from '../../domain/use-cases/LinkOperationsUseCase';
 import { ProfileServiceAdapter } from '../../infrastructure/adapters/ProfileServiceAdapter';
 import { MockProfileRepository } from '../../infrastructure/repositories/ProfileRepository';
-import { OTHER_LINKS_DATA } from '../../shared/constants/links';
 
 export function useProfileViewModel(profileId: string = 'jane-doe') {
   // Dependency injection setup
@@ -20,8 +19,7 @@ export function useProfileViewModel(profileId: string = 'jane-doe') {
   const profileApplicationService = new ProfileApplicationService(
     getProfileDataUseCase,
     toggleStarUseCase,
-    linkOperationsUseCase,
-    OTHER_LINKS_DATA.links
+    linkOperationsUseCase
   );
 
   const [viewModel] = useState(() => new ProfileViewModel(profileApplicationService, profileId));

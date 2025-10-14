@@ -9,20 +9,18 @@ export interface IProfileApplicationService {
   toggleStar(profileId: string): Promise<boolean>;
   copyLinkToClipboard(link: string): Promise<void>;
   openExternalLink(url: string): void;
-  getOtherLinks(): Link[];
 }
 
 export class ProfileApplicationService implements IProfileApplicationService {
   constructor(
     private getProfileDataUseCase: IGetProfileDataUseCase,
     private toggleStarUseCase: IToggleStarUseCase,
-    private linkOperationsUseCase: ILinkOperationsUseCase,
-    private otherLinksData: Link[]
+    private linkOperationsUseCase: ILinkOperationsUseCase
   ) {}
 
   async getProfileData(profileId: string): Promise<ProfileDTO> {
     const profileData = await this.getProfileDataUseCase.execute(profileId);
-    return ProfileDTO.fromDomain(profileData, this.otherLinksData);
+    return ProfileDTO.fromDomain(profileData);
   }
 
   async toggleStar(profileId: string): Promise<boolean> {
@@ -35,9 +33,5 @@ export class ProfileApplicationService implements IProfileApplicationService {
 
   openExternalLink(url: string): void {
     this.linkOperationsUseCase.openExternalLink(url);
-  }
-
-  getOtherLinks(): Link[] {
-    return this.otherLinksData;
   }
 }

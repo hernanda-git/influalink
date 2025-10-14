@@ -42,4 +42,5 @@ export interface ProfileData {
   featuredPosts: FeaturedPost[];
   collaborations: Collaboration[];
   faqs: FAQ[];
+  otherLinks: Link[];
 }

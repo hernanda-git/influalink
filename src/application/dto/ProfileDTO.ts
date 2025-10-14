@@ -16,7 +16,7 @@ export class ProfileDTO {
     public otherLinks: LinkDTO[]
   ) {}
 
-  static fromDomain(profileData: ProfileData, otherLinks: { id: string; title: string; url: string; description?: string }[]): ProfileDTO {
+  static fromDomain(profileData: ProfileData): ProfileDTO {
     return new ProfileDTO(
       profileData.profile.id,
       profileData.profile.name,
@@ -29,7 +29,7 @@ export class ProfileDTO {
       profileData.featuredPosts.map(fp => FeaturedPostDTO.fromDomain(fp)),
       profileData.collaborations.map(c => CollaborationDTO.fromDomain(c)),
       profileData.faqs.map(faq => FAQDTO.fromDomain(faq)),
-      otherLinks.map(link => LinkDTO.fromDomain(link))
+      profileData.otherLinks.map(link => LinkDTO.fromDomain(link))
     );
   }
 }

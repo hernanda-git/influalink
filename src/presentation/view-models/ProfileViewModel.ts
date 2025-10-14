@@ -128,8 +128,8 @@ export class ProfileViewModel {
     return this.state.profileData?.faqs || [];
   }
 
-  get otherLinks(): Link[] {
-    return this.profileApplicationService.getOtherLinks();
+  get otherLinks() {
+    return this.state.profileData?.otherLinks || [];
   }
 
   get isLoading(): boolean {

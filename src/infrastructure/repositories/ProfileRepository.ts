@@ -5,6 +5,38 @@ export interface IProfileRepository {
   toggleStar(profileId: string): Promise<boolean>;
 }
 
+// Example Database Repository Implementation:
+/*
+// export class DatabaseProfileRepository implements IProfileRepository {
+//   constructor(private dbConnection: DatabaseConnection) {}
+//
+//   async getProfileData(profileId: string): Promise<ProfileData> {
+//     // Database query implementation
+//     const profile = await this.dbConnection.query('SELECT * FROM profiles WHERE id = ?', [profileId]);
+//     const socialMedia = await this.dbConnection.query('SELECT * FROM social_media WHERE profile_id = ?', [profileId]);
+//     const featuredPosts = await this.dbConnection.query('SELECT * FROM featured_posts WHERE profile_id = ?', [profileId]);
+//     const collaborations = await this.dbConnection.query('SELECT * FROM collaborations WHERE profile_id = ?', [profileId]);
+//     const faqs = await this.dbConnection.query('SELECT * FROM faqs WHERE profile_id = ?', [profileId]);
+//     const otherLinks = await this.dbConnection.query('SELECT * FROM other_links WHERE profile_id = ?', [profileId]);
+//
+//     return {
+//       profile: profile[0],
+//       socialMedia,
+//       featuredPosts,
+//       collaborations,
+//       faqs,
+//       otherLinks
+//     };
+//   }
+//
+//   async toggleStar(profileId: string): Promise<boolean> {
+//     // Database update implementation
+//     await this.dbConnection.query('UPDATE profiles SET star_count = star_count + 1 WHERE id = ?', [profileId]);
+//     return true;
+//   }
+// }
+*/
+
 export class MockProfileRepository implements IProfileRepository {
   async getProfileData(_profileId: string): Promise<ProfileData> {
     // Mock data - in real implementation this would come from an API or database
@@ -124,6 +156,32 @@ export class MockProfileRepository implements IProfileRepository {
           id: '5',
           question: "Do you offer exclusive content or limited-time promotions?",
           answer: "Absolutely! I can create exclusive content, behind-the-scenes footage, and special discount codes for your brand's audience."
+        }
+      ],
+      otherLinks: [
+        {
+          id: 'website',
+          title: 'Personal Website',
+          url: 'https://janedoe.com',
+          description: 'janedoe.com'
+        },
+        {
+          id: 'email',
+          title: 'Email Contact',
+          url: 'mailto:hello@janedoe.com',
+          description: 'hello@janedoe.com'
+        },
+        {
+          id: 'merch',
+          title: 'Merch Store',
+          url: 'https://shop.janedoe.com',
+          description: 'shop.janedoe.com'
+        },
+        {
+          id: 'patreon',
+          title: 'Patreon',
+          url: 'https://patreon.com/janedoe',
+          description: 'Exclusive content & early access'
         }
       ]
     };

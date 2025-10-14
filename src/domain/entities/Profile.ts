@@ -1,10 +1,14 @@
+import { Link } from './Link';
+
+export type InfluencerStatus = 'Available' | 'Full' | 'Inactive';
+
 export interface Profile {
   id: string;
   name: string;
   profileImageUrl: string;
   tags: string[];
   bio: string;
-  isAvailable: boolean;
+  status: InfluencerStatus;
   starCount: number;
 }
 

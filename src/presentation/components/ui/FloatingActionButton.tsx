@@ -41,7 +41,7 @@ export default function FloatingActionButton({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Jane Doe - Fashion & Lifestyle Influencer',
+          title: 'Maya Sari - Beauty & Skincare Influencer',
           text: 'Check out this amazing influencer profile!',
           url: shareUrl,
         });

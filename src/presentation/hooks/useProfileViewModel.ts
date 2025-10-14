@@ -7,7 +7,7 @@ import { LinkOperationsUseCase } from '../../domain/use-cases/LinkOperationsUseC
 import { ProfileServiceAdapter } from '../../infrastructure/adapters/ProfileServiceAdapter';
 import { MockProfileRepository } from '../../infrastructure/repositories/ProfileRepository';
 
-export function useProfileViewModel(profileId: string = 'jane-doe') {
+export function useProfileViewModel(profileId: string = 'maya-sari') {
   // Dependency injection setup
   const profileRepository = new MockProfileRepository();
   const profileServiceAdapter = new ProfileServiceAdapter(profileRepository);

@@ -25,7 +25,7 @@ export class ProfileViewModel {
 
   constructor(
     private profileApplicationService: IProfileApplicationService,
-    private profileId: string = 'jane-doe'
+    private profileId: string = 'maya-sari'
   ) {}
 
   // State management
